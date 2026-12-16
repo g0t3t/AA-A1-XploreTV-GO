@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets (never commit)
+keys/
+*.jks
+*.keystore
+*.p12
+secrets.env
+
+# Official upstream APKs (downloaded at build time)
+upstream/
+*.apk
+*.apks
+*.xapk
+*.idsig
+
+# Local build tools downloaded by the workflow
+tools/apkeep
+tools/apkeep.exe
+tools/apktool.jar
+
+# Build output and scratch space
+dist/
+.work/
+build-meta.json
+release-notes.md
+*.log
+
+# Local Android Auto / DHU test artifacts
+a1xplore-aa.png
+dhu-*.png
+phone-land*.png
+ui.xml
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "package": "com.aa.a1xploretvgo",
+  "officialPackage": "bg.a1.android.xploretv",
+  "officialSignerSha256": "76115e8ee49a78b032409e4e2d06c7707fbfdd287e8b6658fee14091fb5a3617",
+  "upstream": {
+    "version": "37.1.8",
+    "versionName": "v37.1.8",
+    "versionCode": 474,
+    "source": "APKPure",
+    "sourcePage": "https://apkpure.com/a1-xplore-tv-go/bg.a1.android.xploretv",
+    "apk": {
+      "url": "https://d.apkpure.com/b/APK/bg.a1.android.xploretv?versionCode=474",
+      "sha256": "524a08b6607ac096658addaa50f12ab44eb97cabd8a3d9026f42bb1df87b6d57",
+      "size": 48171352
+    }
+  },
+  "lastBuilt": null
+}
