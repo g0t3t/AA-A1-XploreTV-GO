@@ -127,13 +127,14 @@ def signer_sha256(apk: Path, apksigner: str) -> str:
         text=True,
         capture_output=True,
     )
+    output = (proc.stdout or "") + "\n" + (proc.stderr or "")
     if proc.returncode != 0:
-        print(proc.stdout)
-        print(proc.stderr)
+        print(output)
         raise SystemExit(f"apksigner failed for {apk.name}")
-    for line in proc.stdout.splitlines():
-        if "Signer #1 certificate SHA-256 digest" in line:
-            return line.split(":", 1)[1].strip()
+    for line in output.splitlines():
+        if "certificate SHA-256 digest" in line:
+            return line.rsplit(":", 1)[1].strip()
+    print(output)
     raise SystemExit(f"Could not find a signer certificate in {apk.name}")
 
 
@@ -495,9 +496,10 @@ def verify_output(
             raise SystemExit("DRM APPLICATION_NAME key is missing from the dex files")
 
     cert = ""
-    for line in proc.stdout.splitlines():
+    verify_output_text = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    for line in verify_output_text.splitlines():
         if "certificate SHA-256 digest" in line:
-            cert = line.split(":", 1)[1].strip()
+            cert = line.rsplit(":", 1)[1].strip()
             break
 
     return {
